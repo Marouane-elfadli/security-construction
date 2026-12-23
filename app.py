@@ -400,8 +400,8 @@ def load_models():
 # CLASS TAXONOMY (unchanged from v10)
 # ─────────────────────────────────────────────────────────────
 PERSON_CLASSES = {"person","worker","Worker","Person","Human","worker_with_helmet","worker_without_helmet"}
-MISSING_PPE_CLASSES = {"No-Helmet","No-Vest","no helmet","no vest","no_helmet","no_vest","NoHelmet","NoVest","without_helmet","without_vest"}
-WORN_PPE_CLASSES = {"helmet","Helmet","vest","Vest","safety_vest","hard_hat","HardHat","safety_helmet","worker_with_helmet"}
+MISSING_PPE_CLASSES = {"No-Helmet","No-Vest","no helmet","no vest","no_helmet","no_vest","NoHelmet","NoVest","without_helmet","without_vest","head_nohelmet"}
+WORN_PPE_CLASSES = {"helmet","Helmet","vest","Vest","safety_vest","hard_hat","HardHat","safety_helmet","worker_with_helmet","head_helmet"}
 SCAFFOLD_HIGH_RISK = {"High_Risk_Scaffolding","High_Risk_Suspended_Scaffolding","high_risk","HighRisk"}
 SCAFFOLD_MEDIUM_RISK = {"Medium_Risk_Scaffolding","medium_risk","MediumRisk","Scaffolding","scaffolding"}
 SCAFFOLD_LOW_RISK = {"Low_Risk_Scaffolding","low_risk","LowRisk","Ground_Level_Scaffolding"}

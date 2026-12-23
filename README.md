@@ -10,7 +10,7 @@ It is a Flask web app that runs on your own computer, so your photos are not sen
 
 | Model file | Classes used by the app |
 |---|---|
-| `scafandri.pt` | person, helmet, vest |
+| `scafandri.pt` | person, helmet, vest, head with a helmet, bare head |
 | `vew.pt` | low-risk scaffolding, high-risk scaffolding, high-risk suspended scaffolding, barrier, cone, danger zone |
 
 For each photo you get:
@@ -78,7 +78,7 @@ score = PPE points (max 50) + scaffold points (max 35) + crowd points (max 15)
 
 **Scaffold points.** Low risk adds 5, high risk adds 20, high-risk suspended adds 35. A worker on a high-risk or suspended scaffold adds 10 more. The total stops at 35.
 
-**Violations and crowd points.** A person confirmed without a helmet or a vest is a violation and gets more points: +15 for the helmet and +10 for the vest on the ground, +25 and +20 on a high-risk scaffold. Each violation after the first adds 5 crowd points. The current models do not trigger this part yet (see [Limits](#limits)).
+**Violations and crowd points.** A person confirmed without a helmet or a vest is a violation and gets more points: +15 for the helmet and +10 for the vest on the ground, +25 and +20 on a high-risk scaffold. Each violation after the first adds 5 crowd points.
 
 | Score | Level |
 |---|---|
@@ -137,8 +137,7 @@ Both are YOLO11s models trained at 640 px. The datasets are not in this reposito
 ## Limits
 
 - This is a student project. It is **not a certified safety tool**, and a score of 0 does not prove that a site is safe. Do not use it to replace a safety inspection.
-- It does not flag missing helmets as violations yet. `scafandri.pt` can detect a bare head (`head_nohelmet`), but `app.py` does not use that class, so the person only counts as "helmet not seen". With the current models there are never crowd points, and the highest possible score is 59.
-- It has no class for "no vest". A missing vest is only guessed from the fact that no vest was seen.
+- It has no class for "no vest". A missing vest is only guessed from the fact that no vest was seen, and it is not counted as a violation.
 - It analyses one photo at a time. There is no video or camera input.
 - Every annotated picture is saved in the local database, and admins can read all of them. Tell people before you photograph them.
 - Keep it on your own machine for now. Passwords are stored with a simple SHA-256 hash, which is too weak for a public website, and the default code to register as an admin is public in `app.py`. Set `ADMIN_REG_CODE` in `.env` if other people can reach the app.
@@ -163,7 +162,6 @@ The nginx and HTTPS files are examples and are not part of the tested quick star
 
 ## Next steps
 
-- Use `head_nohelmet` in the score, so a bare head becomes a violation
 - Add sample photos that are free to share, with their expected results
 - Translate the interface into English
 - Store passwords with bcrypt or Argon2
