@@ -2,9 +2,11 @@
 
 Upload a photo of a construction site. Two YOLO11 models look for people, helmets, vests and scaffolding, and the app gives the scene a risk score from 0 to 100.
 
+**[Try the online demo](https://huggingface.co/spaces/madara45/safetymonitor)** (no account needed)
+
 ![SafetyMonitor running in a browser: landing page, then the analysis page](docs/demo.gif)
 
-It is a Flask web app that runs on your own computer, so your photos are not sent to an online service. It started as a student project at Mohammed V University, Rabat (2025-2026). The interface is mostly in French.
+The full version in this repository is a Flask web app that runs on your own computer, so your photos are not sent to an online service. The online demo runs on Hugging Face: photos you drop there are sent to it. It started as a student project at Mohammed V University, Rabat (2025-2026). The interface is mostly in French.
 
 ## What it detects
 
