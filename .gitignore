@@ -1,0 +1,14 @@
+# Private data created by the app
+.env
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+audit.log
+pipeline_outputs/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/

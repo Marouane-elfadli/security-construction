@@ -224,13 +224,18 @@ def init_db():
     # Create default admin if no users exist
     cursor = db.execute("SELECT COUNT(*) FROM users")
     if cursor.fetchone()[0] == 0:
-        pw_hash = hash_password("admin123")
+        # First account: "admin". Choose its password with ADMIN_PASSWORD (see .env.example).
+        admin_password = os.environ.get("ADMIN_PASSWORD")
+        pw_hash = hash_password(admin_password or "admin123")
         db.execute(
             "INSERT INTO users (username, password_hash, role) VALUES (?, ?, ?)",
             ("admin", pw_hash, "admin")
         )
-        print("✅ Default admin created — user: admin / pass: admin123")
-        print("⚠️  Change password immediately in production!")
+        if admin_password:
+            print("✅ Admin account created — user: admin / password: the one in ADMIN_PASSWORD")
+        else:
+            print("✅ Default admin created — user: admin / pass: admin123")
+            print("⚠️  This password is public. Set ADMIN_PASSWORD before the first start.")
     # Migration: add email column if missing
     try:
         db.execute("ALTER TABLE users ADD COLUMN email TEXT")
@@ -1012,7 +1017,8 @@ def delete_history_item(analysis_id):
 if __name__ == "__main__":
     init_db()
 
-    host = "0.0.0.0"
+    # Local only by default. Set HOST=0.0.0.0 to accept other machines (Docker, LAN).
+    host = os.environ.get("HOST") or "127.0.0.1"
     port = int(os.environ.get("PORT", 5000))
 
     # ── TLS / SSL context ────────────────────────────────────

@@ -43,13 +43,11 @@ python app.py
 FORCE_HTTPS=1 SECRET_KEY=votre_clé_aléatoire python app.py
 ```
 
-## Compte par défaut
+## Premier compte
 
-| Username | Password  | Rôle  |
-|----------|-----------|-------|
-| admin    | admin123  | admin |
+Le compte `admin` est créé au premier lancement, avec le mot de passe de la variable `ADMIN_PASSWORD` (voir `.env.example`).
 
-⚠️ **Changer le mot de passe immédiatement** via l'API admin ou en base.
+⚠️ **Définir `ADMIN_PASSWORD` avant le premier lancement.** Sans elle, l'application utilise un mot de passe par défaut, public dans `app.py`.
 
 ## Base de données SQLite (`safetymonitor.db`)
 
@@ -63,6 +61,8 @@ Trois tables créées automatiquement :
 | Variable          | Défaut                  | Description                    |
 |-------------------|-------------------------|--------------------------------|
 | `SECRET_KEY`      | aléatoire à chaque boot | Clé de signature des sessions  |
+| `ADMIN_PASSWORD`  | *(à définir)*           | Mot de passe du premier compte |
+| `HOST`            | `127.0.0.1`             | Adresse d'écoute du serveur    |
 | `FORCE_HTTPS`     | `0`                     | Mettre `1` en production       |
 | `ALLOWED_ORIGINS` | `http://localhost:5000` | Origines CORS autorisées       |
 
